@@ -31,7 +31,7 @@
     {
       "html": "<p class=\"provider-bio\">Hyrum B. Prestwich, FNP is a member of the Advanced Practitioner team at Utah Cancer Specialists, providing compassionate, evidence-based care tailored to each patient's unique needs.</p>",
       "id": "about",
-      "title": "About Prestwich"
+      "title": "About Hyrum"
     },
     {
       "html": "<div class=\"provider-credentials\"> <div class=\"credential\"> <div class=\"credential-icon\"> <span class=\"material-symbols-rounded\">school</span> </div> <div class=\"credential-content\"> <h3 class=\"credential-label\">Education</h3> <p>Master of Science in Nursing (MSN), Family Nurse Practitioner – Brigham Young University, Provo, UT Bachelor of Science in Nursing (BSN) – Brigham Young University, Provo, UT</p> </div> </div> </div>",
