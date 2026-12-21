@@ -11,14 +11,14 @@
     {
       "html": "<span class=\"material-symbols-rounded\">directions</span> Get Directions",
       "attrs": {
-        "href": "https://www.google.com/maps/dir/?api=1&destination=5131+S.+Cottonwood+St.%2C+Level+2+Murray%2C+Utah+84107",
+        "href": "https://www.google.com/maps/dir/?api=1&destination=5323+S.+Woodrow+St.%2C+Ste.+200+Murray%2C+UT+84107",
         "class": "location-card-link",
         "target": "_blank",
         "rel": "noopener"
       }
     }
   ],
-  "addressHtml": "5131 S. Cottonwood St., Level 2<br>Murray, Utah 84107",
+  "addressHtml": "5323 S. Woodrow St., Ste. 200<br>Murray, UT 84107",
   "directoryPhoto": null,
   "editorImages": null,
   "events": null,
@@ -29,7 +29,7 @@
   "key": "intermountain-medical-center-bldg-3",
   "leadershipGroups": null,
   "mediaHighlights": null,
-  "name": "Intermountain Medical Center, Bldg. 3",
+  "name": "Murray Clinic",
   "pdfAssetUrl": null,
   "photo": null,
   "sublabel": ""

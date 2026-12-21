@@ -4,7 +4,7 @@
     {
       "html": "<span class=\"material-symbols-rounded\">directions</span> Get Directions",
       "attrs": {
-        "href": "https://www.google.com/maps/dir/?api=1&destination=5131+S.+Cottonwood+St.%2C+Bldg.+3%2C+Level+2+Murray%2C+UT+84107",
+        "href": "https://www.google.com/maps/dir/?api=1&destination=5323+S.+Woodrow+St.%2C+Ste.+200+Murray%2C+UT+84107",
         "class": "btn btn--white",
         "target": "_blank",
         "rel": "noopener"
@@ -19,7 +19,7 @@
     }
   ],
   "directory": {
-    "addressHtml": "5131 S. Cottonwood St., Bldg. 3, Level 2<br>Murray, UT 84107",
+    "addressHtml": "5323 S. Woodrow St., Ste. 200<br>Murray, UT 84107",
     "badge": "",
     "county": "salt-lake",
     "hoursHtml": "Mon–Fri, 9:00 am – 5:00 pm",
@@ -33,17 +33,17 @@
   "featuredPhoto": null,
   "heroPhoto": null,
   "image": {
-    "alt": "Intermountain Medical Center",
-    "src": "/images/location-imc-new.jpg"
+    "alt": "Utah Cancer Specialists Murray Clinic building at 5323 S. Woodrow St.",
+    "src": "/images/location-murray.jpg"
   },
   "insurancePlansPdfUrl": null,
   "leadershipGroups": null,
   "map": {
-    "lat": 40.6592,
-    "lng": -111.8941
+    "lat": 40.6544,
+    "lng": -111.8945
   },
   "mediaHighlights": null,
-  "metaHtml": "<span class=\"loc-hero-meta-item\"><span class=\"material-symbols-rounded\">location_on</span> 5131 S. Cottonwood St., Bldg. 3, Level 2, Murray, UT 84107</span> <span class=\"loc-hero-meta-item\"><span class=\"material-symbols-rounded\">phone</span> 801.263.3416</span>",
+  "metaHtml": "<span class=\"loc-hero-meta-item\"><span class=\"material-symbols-rounded\">location_on</span> 5323 S. Woodrow St., Ste. 200, Murray, UT 84107</span> <span class=\"loc-hero-meta-item\"><span class=\"material-symbols-rounded\">phone</span> 801.263.3416</span>",
   "page": {
     "cta": {
       "heading": "Questions about your visit?",
@@ -63,7 +63,7 @@
   "photo": null,
   "sections": [
     {
-      "html": "<p class=\"provider-bio\">Our clinic within the Intermountain Medical Center campus in Murray provides medical oncology and hematology care within one of Utah's largest and most advanced hospital systems. Patients benefit from the seamless coordination between UCS physicians and the broader hospital resources, including imaging, surgical services, and emergency care.</p>",
+      "html": "<p class=\"provider-bio\">Our Murray clinic, just across the street from the Intermountain Medical Center campus, provides medical oncology and hematology care with easy access and convenient parking. Patients continue to benefit from close coordination between UCS physicians and nearby hospital resources, including imaging, surgical services, and emergency care.</p>",
       "title": "About this clinic"
     },
     {
@@ -75,13 +75,13 @@
       "title": "Hours of operation"
     },
     {
-      "html": "<p class=\"provider-bio\">Parking is available in the IMC campus garages. Follow signs to Building 3, then take the elevator to Level 2.</p>",
+      "html": "<p class=\"provider-bio\">Parking is available in the lot right outside the building at 5323 S. Woodrow St., including accessible spaces near the main entrance. Our clinic is in Suite 200.</p>",
       "title": "Parking & directions"
     }
   ],
-  "sidebarHtml": "<div class=\"sidebar-card\"> <h3 class=\"sidebar-card-title\"><span class=\"material-symbols-rounded\">location_on</span> Address</h3> <p class=\"sidebar-contact-item\">5131 S. Cottonwood St., Bldg. 3, Level 2<br>Murray, UT 84107</p> <a href=\"https://www.google.com/maps/dir/?api=1&amp;destination=5131+S.+Cottonwood+St.%2C+Bldg.+3%2C+Level+2+Murray%2C+UT+84107\" class=\"btn btn--primary btn--full\"><span class=\"material-symbols-rounded\">directions</span> Get Directions</a> </div> <div class=\"sidebar-card\"> <h3 class=\"sidebar-card-title\"><span class=\"material-symbols-rounded\">phone</span> Contact</h3> <p class=\"sidebar-contact-item\"><strong>Phone:</strong> <a href=\"tel:8012633416\">801.263.3416</a></p> <p class=\"sidebar-contact-item\"><strong>Fax:</strong> 801.263.3428</p> </div> <div class=\"sidebar-card sidebar-card--dark\"> <h3 class=\"sidebar-card-title\"><span class=\"material-symbols-rounded\">calendar_today</span> Schedule a Visit</h3> <p class=\"sidebar-card-desc\">New and existing patients can request an appointment at this clinic.</p> <a href=\"tel:8012633416\" class=\"btn btn--white btn--full\">Request Appointment</a> </div>",
+  "sidebarHtml": "<div class=\"sidebar-card\"> <h3 class=\"sidebar-card-title\"><span class=\"material-symbols-rounded\">location_on</span> Address</h3> <p class=\"sidebar-contact-item\">5323 S. Woodrow St., Ste. 200<br>Murray, UT 84107</p> <a href=\"https://www.google.com/maps/dir/?api=1&amp;destination=5323+S.+Woodrow+St.%2C+Ste.+200+Murray%2C+UT+84107\" class=\"btn btn--primary btn--full\"><span class=\"material-symbols-rounded\">directions</span> Get Directions</a> </div> <div class=\"sidebar-card\"> <h3 class=\"sidebar-card-title\"><span class=\"material-symbols-rounded\">phone</span> Contact</h3> <p class=\"sidebar-contact-item\"><strong>Phone:</strong> <a href=\"tel:8012633416\">801.263.3416</a></p> <p class=\"sidebar-contact-item\"><strong>Fax:</strong> 801.263.3428</p> </div> <div class=\"sidebar-card sidebar-card--dark\"> <h3 class=\"sidebar-card-title\"><span class=\"material-symbols-rounded\">calendar_today</span> Schedule a Visit</h3> <p class=\"sidebar-card-desc\">New and existing patients can request an appointment at this clinic.</p> <a href=\"tel:8012633416\" class=\"btn btn--white btn--full\">Request Appointment</a> </div>",
   "slug": "imc",
   "subtitle": "Medical Oncology & Hematology",
   "tag": "Medical Oncology",
-  "title": "Intermountain Medical Center"
+  "title": "Murray Clinic"
 }
