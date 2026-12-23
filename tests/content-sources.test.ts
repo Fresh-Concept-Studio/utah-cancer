@@ -16,15 +16,15 @@ function contentFolder(files: Record<string, unknown>) {
 
 test('repository records follow their order field, then file name, and drop the order field', () => {
   const root = contentFolder({
-    'providers/b.json': {order: 1, slug: 'b'},
-    'providers/a.json': {order: 2, slug: 'a'},
-    'providers/c.json': {slug: 'c'},
+    'locations/b.json': {order: 1, slug: 'b'},
+    'locations/a.json': {order: 2, slug: 'a'},
+    'locations/c.json': {slug: 'c'},
     'settings.json': {mainPhoneDisplay: '801.000.0000'},
   });
   const records = readRepoRecords(root);
-  assert.deepEqual(records.provider, [{slug: 'b', contentId: 'providers/b'}, {slug: 'a', contentId: 'providers/a'}, {slug: 'c', contentId: 'providers/c'}]);
+  assert.deepEqual(records.location, [{slug: 'b', contentId: 'locations/b'}, {slug: 'a', contentId: 'locations/a'}, {slug: 'c', contentId: 'locations/c'}]);
   assert.equal(records.siteSettings[0].mainPhoneDisplay, '801.000.0000');
-  assert.deepEqual(records.location, []);
+  assert.deepEqual(records.provider, []);
 });
 
 test('jobs and events are stored apart and rejoin their pages in order', () => {

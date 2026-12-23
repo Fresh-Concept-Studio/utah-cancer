@@ -3,7 +3,7 @@ import { pageEditor } from '../lib/page-content';
 const edit = pageEditor(Astro.props.page);
 import { url } from '../lib/urls';
 // The CMS upload is authoritative; the repository copy only serves local fallback builds.
-const insurancePdf = Astro.props.page.insurancePlansPdfUrl || (Astro.props.page.editorContent ? '' : url('/documents/ucs-contracted-health-plans.pdf'));
+const insurancePdf = (Astro.props.page.insurancePlansPdfUrl && url(Astro.props.page.insurancePlansPdfUrl)) || (Astro.props.page.editorContent ? '' : url('/documents/ucs-contracted-health-plans.pdf'));
 ---
 <section class="providers-hero">
     <div class="container">

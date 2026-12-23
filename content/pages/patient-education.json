@@ -2,186 +2,6 @@
   "order": 15,
   "description": "",
   "directoryPhoto": null,
-  "editorContent": [
-    {
-      "key": "text-74374531cb",
-      "label": "Heading",
-      "section": "Patient Education",
-      "value": "Patient Education"
-    },
-    {
-      "key": "text-98937754c7",
-      "label": "Paragraph",
-      "section": "Patient Education",
-      "value": "Knowledge is power. Understanding your diagnosis and treatment options can ease uncertainty and help you make confident decisions about your care."
-    },
-    {
-      "key": "text-8446e741a6",
-      "label": "Heading",
-      "section": "Learn About Your Cancer",
-      "value": "Learn About Your Cancer"
-    },
-    {
-      "key": "text-4bf434383e",
-      "label": "Paragraph",
-      "section": "Learn About Your Cancer",
-      "value": "Our specialists have curated educational resources to help you and your loved ones understand your cancer type, available treatments, potential side effects, and what to expect at each stage of your care."
-    },
-    {
-      "key": "text-2e337d5616",
-      "label": "Paragraph",
-      "section": "Learn About Your Cancer",
-      "value": "We believe informed patients are empowered patients. Whether you’re researching a new diagnosis or preparing for a specific treatment, the resources below can help guide your understanding."
-    },
-    {
-      "key": "link-f5e6f072f6",
-      "kind": "link",
-      "label": "Link destination: biotechTypes of Cancer We TreatDetailed information on 28+ cancer",
-      "section": "Learn About Your Cancer",
-      "value": "/specialties/index.html"
-    },
-    {
-      "key": "text-5760993e13",
-      "label": "Heading",
-      "section": "Learn About Your Cancer",
-      "value": "Types of Cancer We Treat"
-    },
-    {
-      "key": "text-3fcd4fed2b",
-      "label": "Text",
-      "section": "Learn About Your Cancer",
-      "value": "Detailed information on 28+ cancer types and blood disorders."
-    },
-    {
-      "key": "link-6db0994629",
-      "kind": "link",
-      "label": "Link destination: medicationTreatment OptionsChemotherapy, radiation, immunotherapy",
-      "section": "Learn About Your Cancer",
-      "value": "/treatment-options.html"
-    },
-    {
-      "key": "text-84e29a2735",
-      "label": "Heading",
-      "section": "Learn About Your Cancer",
-      "value": "Treatment Options"
-    },
-    {
-      "key": "text-8cbe12a81c",
-      "label": "Text",
-      "section": "Learn About Your Cancer",
-      "value": "Chemotherapy, radiation, immunotherapy, targeted therapy, and more."
-    },
-    {
-      "key": "link-165c983968",
-      "kind": "link",
-      "label": "Link destination: radiologyRadiation OncologyTrueBeam technology, PET/CT imaging, a",
-      "section": "Learn About Your Cancer",
-      "value": "/radiation-oncology.html"
-    },
-    {
-      "key": "text-042a35360e",
-      "label": "Heading",
-      "section": "Learn About Your Cancer",
-      "value": "Radiation Oncology"
-    },
-    {
-      "key": "text-065f29089a",
-      "label": "Text",
-      "section": "Learn About Your Cancer",
-      "value": "TrueBeam technology, PET/CT imaging, and treatment techniques."
-    },
-    {
-      "key": "link-ac92c0ebdf",
-      "kind": "link",
-      "label": "Link destination: scienceClinical TrialsHow trials work, what to expect, and how to",
-      "section": "Learn About Your Cancer",
-      "value": "/clinical-trials.html"
-    },
-    {
-      "key": "text-65221b74ce",
-      "label": "Heading",
-      "section": "Learn About Your Cancer",
-      "value": "Clinical Trials"
-    },
-    {
-      "key": "text-8d6aa373d3",
-      "label": "Text",
-      "section": "Learn About Your Cancer",
-      "value": "How trials work, what to expect, and how to determine eligibility."
-    },
-    {
-      "key": "text-01dfb82161",
-      "label": "Heading",
-      "section": "Learn About Your Cancer",
-      "value": "Patient Portal"
-    },
-    {
-      "key": "text-6fde40628a",
-      "label": "Paragraph",
-      "section": "Learn About Your Cancer",
-      "value": "Utah Cancer Specialists offers secure, instant access to your Personal Health Record (PHR) through our Patient Portal. Your portal includes:"
-    },
-    {
-      "key": "text-21dc3d50df",
-      "label": "Text",
-      "section": "Learn About Your Cancer",
-      "value": "Your diagnosis and treatment information"
-    },
-    {
-      "key": "text-029fa7464f",
-      "label": "Text",
-      "section": "Learn About Your Cancer",
-      "value": "Current medications and dosages"
-    },
-    {
-      "key": "text-fa35a043b5",
-      "label": "Text",
-      "section": "Learn About Your Cancer",
-      "value": "Lab results and imaging reports"
-    },
-    {
-      "key": "text-172a1f605c",
-      "label": "Text",
-      "section": "Learn About Your Cancer",
-      "value": "Educational resources about your condition"
-    },
-    {
-      "key": "text-44d7541901",
-      "label": "Text",
-      "section": "Learn About Your Cancer",
-      "value": "Online support and discussion groups"
-    },
-    {
-      "key": "text-e7d43587c0",
-      "label": "Text",
-      "section": "Learn About Your Cancer",
-      "value": "Secure messaging with your care team"
-    },
-    {
-      "key": "link-f9e79993d9",
-      "kind": "link",
-      "label": "Link destination: login Log In to Patient Portal",
-      "section": "Learn About Your Cancer",
-      "value": "https://www.navigatingcare.com/navigatingcare/"
-    },
-    {
-      "key": "text-9e7f02d46d",
-      "label": "Link label",
-      "section": "Learn About Your Cancer",
-      "value": " Log In to Patient Portal"
-    }
-  ],
-  "editorImages": [
-    {
-      "image": {
-        "alt": "Hands at a sunlit desk with a tablet, notebook, and study materials",
-        "src": "/images/generated/patient-education-hero-960.webp"
-      },
-      "key": "image-1480ddbcd1",
-      "label": "Hands at a sunlit desk with a tablet, notebook, and study materials",
-      "section": "Learn About Your Cancer"
-    }
-  ],
   "events": null,
   "featuredPhoto": null,
   "heroPhoto": null,
@@ -217,5 +37,42 @@
       "/page-styles/patient-education.css"
     ]
   },
-  "title": "Patient Education - Utah Cancer Specialists"
+  "title": "Patient Education - Utah Cancer Specialists",
+  "sections": {
+    "patient-education": {
+      "text-74374531cb": "Patient Education",
+      "text-98937754c7": "Knowledge is power. Understanding your diagnosis and treatment options can ease uncertainty and help you make confident decisions about your care."
+    },
+    "learn-about-your-cancer": {
+      "text-8446e741a6": "Learn About Your Cancer",
+      "text-4bf434383e": "Our specialists have curated educational resources to help you and your loved ones understand your cancer type, available treatments, potential side effects, and what to expect at each stage of your care.",
+      "text-2e337d5616": "We believe informed patients are empowered patients. Whether you’re researching a new diagnosis or preparing for a specific treatment, the resources below can help guide your understanding.",
+      "link-f5e6f072f6": "/specialties/index.html",
+      "text-5760993e13": "Types of Cancer We Treat",
+      "text-3fcd4fed2b": "Detailed information on 28+ cancer types and blood disorders.",
+      "link-6db0994629": "/treatment-options.html",
+      "text-84e29a2735": "Treatment Options",
+      "text-8cbe12a81c": "Chemotherapy, radiation, immunotherapy, targeted therapy, and more.",
+      "link-165c983968": "/radiation-oncology.html",
+      "text-042a35360e": "Radiation Oncology",
+      "text-065f29089a": "TrueBeam technology, PET/CT imaging, and treatment techniques.",
+      "link-ac92c0ebdf": "/clinical-trials.html",
+      "text-65221b74ce": "Clinical Trials",
+      "text-8d6aa373d3": "How trials work, what to expect, and how to determine eligibility.",
+      "text-01dfb82161": "Patient Portal",
+      "text-6fde40628a": "Utah Cancer Specialists offers secure, instant access to your Personal Health Record (PHR) through our Patient Portal. Your portal includes:",
+      "text-21dc3d50df": "Your diagnosis and treatment information",
+      "text-029fa7464f": "Current medications and dosages",
+      "text-fa35a043b5": "Lab results and imaging reports",
+      "text-172a1f605c": "Educational resources about your condition",
+      "text-44d7541901": "Online support and discussion groups",
+      "text-e7d43587c0": "Secure messaging with your care team",
+      "link-f9e79993d9": "https://www.navigatingcare.com/navigatingcare/",
+      "text-9e7f02d46d": " Log In to Patient Portal",
+      "image-1480ddbcd1": {
+        "alt": "Hands at a sunlit desk with a tablet, notebook, and study materials",
+        "src": "/images/generated/patient-education-hero-960.webp"
+      }
+    }
+  }
 }

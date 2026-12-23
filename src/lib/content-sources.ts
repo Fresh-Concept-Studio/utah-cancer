@@ -127,11 +127,60 @@ function readCollection(root: string, dir: string): AnyRecord[] {
     })
 }
 
+/**
+ * Page files keep their text and images in `sections`: section -> stable key -> text, or
+ * {src, alt} for an image. Templates read the flat `editorContent`/`editorImages` lists, so
+ * unfold the sections here. Files that still use the lists directly pass through unchanged.
+ */
+export function unfoldPageSections(page: AnyRecord): AnyRecord {
+  if (!page.sections) return page
+  const {sections, ...rest} = page
+  const editorContent: AnyRecord[] = []
+  const editorImages: AnyRecord[] = []
+  for (const fields of Object.values(sections as Record<string, AnyRecord>)) {
+    for (const [key, value] of Object.entries(fields ?? {})) {
+      if (value && typeof value === 'object') editorImages.push({key, image: value})
+      else if (value !== null && value !== undefined) editorContent.push({key, value: String(value)})
+    }
+  }
+  return {...rest, editorContent, editorImages}
+}
+
+const PROVIDER_TABS: Record<string, string> = {about: 'About', education: 'Education', certifications: 'Certifications'}
+
+/** Whether HTML has any words in it, not counting icon names. */
+const hasText = (html = '') => /[^\s<>]/.test(html.replace(/<span class="material-symbols-rounded">[^<]*<\/span>/g, '').replace(/<[^>]*>|&nbsp;/g, ''))
+
+/** Fill in what the editor does not ask for when someone adds a new record. Existing values win. */
+function withRecordDefaults(type: string, record: AnyRecord): AnyRecord {
+  if (['provider', 'leader', 'newsArticle'].includes(type) && !record.slug) record.slug = record.contentId.split('/').pop()
+  if (type === 'newsArticle' && !record.seoTitle) record.seoTitle = `${record.title} | Utah Cancer Specialists`
+  if (type === 'newsArticle' && !record.dateLabel && record.publishedDate) {
+    record.dateLabel = new Date(`${record.publishedDate}T12:00:00Z`).toLocaleDateString('en-US', {month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC'})
+  }
+  if (type === 'provider') {
+    record.sidebar ||= 'provider-contact'
+    record.languages ??= ''
+    record.locationIds ??= []
+    record.sections = (record.sections ?? []).filter((section: AnyRecord) => hasText(section.html))
+    record.photo = {class: 'provider-hero-photo', ...record.photo, alt: record.photo?.alt || record.name}
+    record.directory = {order: 999, priority: 0, ...record.directory}
+    record.directory.photo ||= record.photo.src
+    record.directory.alt ||= record.photo.alt
+    record.tabs ??= [
+      ...record.sections.filter((section: AnyRecord) => PROVIDER_TABS[section.id]).map((section: AnyRecord) => ({href: `#${section.id}`, label: PROVIDER_TABS[section.id]})),
+      {href: '#locations', label: 'Locations'}, {href: '#media', label: 'Media'},
+    ]
+  }
+  return record
+}
+
 /** Content stored in the repository under `content/`. */
 export function readRepoRecords(root = resolve(process.cwd(), 'content')): ContentRecords {
   if (!existsSync(root)) throw new Error(`No content folder at ${root}. Run the Sanity export or set CONTENT_SOURCE=sanity.`)
   const records = emptyRecords()
-  for (const [type, {dir}] of Object.entries(collections)) records[type as RecordType] = readCollection(root, dir)
+  for (const [type, {dir}] of Object.entries(collections)) records[type as RecordType] = readCollection(root, dir).map((record) => withRecordDefaults(type, record))
+  records.page = records.page.map(unfoldPageSections)
   records.siteSettings = existsSync(join(root, settingsFile)) ? [readJson(join(root, settingsFile))] : []
   for (const [field, list] of Object.entries(pageLists)) {
     const page = records.page.find((record) => record.path === list.page)

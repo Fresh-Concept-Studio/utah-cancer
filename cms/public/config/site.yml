@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# Site-wide settings for Sveltia CMS. The other files in this folder add collections.
+# The files are listed in public/index.html, and their collections appear in that order.
+backend:
+  name: github
+  repo: Fresh-Concept-Studio/utah-cancer
+  branch: main # public/admin.js switches this to cms-test anywhere but the live address
+  auth_type: additions
+  base_url: https://edit.utahcancer.com # public/admin.js uses the address the editor is opened at
+  commit_messages:
+    create: 'content({{collection}}): Added “{{slug}}”'
+    update: 'content({{collection}}): Edited “{{slug}}”'
+    delete: 'content({{collection}}): Deleted “{{slug}}”'
+    uploadMedia: 'content(uploads): Added {{path}}'
+    deleteMedia: 'content(uploads): Deleted {{path}}'
+
+app_title: Utah Cancer Specialists website editor
+site_url: https://utahcancer.com
+logo:
+  src: /logo.png
+theme:
+  colors:
+    accent: '#0d6b9e'
+
+# New photos go here. They are shrunk and converted to WebP in the browser before saving.
+media_folder: public/images/uploads
+public_folder: /images/uploads
+media_libraries:
+  default:
+    config:
+      max_file_size: 20971520
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2000
+          height: 2000
+  stock_assets: false
+  image_creation: false
+
+# The photos the site was built with, so they show up in the editor and can be used again.
+asset_collections:
+  - name: site-images
+    label: Original site photos
+    media_folder: public/images
+    public_folder: /images
+
+editor:
+  preview: false
+  assistant: false
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  maxlength: 80
+
+output:
+  json:
+    indent_style: space
+    indent_size: 2

@@ -1,0 +1,18 @@
+// Based on templates/cloudflare in sveltia-cms-additions. We add only the name and `assets`, which
+// serves the editor itself. Check the release notes for changes here when updating Additions.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "utah-cancer-editor",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "minify": true,
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./dist" },
+  "durable_objects": {
+    "bindings": [{ "name": "DURABLE_OBJECT", "class_name": "AdditionsDurableObject" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["AdditionsDurableObject"] }]
+  // edit.utahcancer.com is added in the Cloudflare dashboard at the switch-over. See docs/cms.md.
+}

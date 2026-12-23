@@ -1,0 +1,380 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# Records with their own page on the site: providers, clinics, cancer types, leaders, and so on.
+collections:
+  - divider: true
+
+  - name: providers
+    label: Providers
+    label_singular: Provider
+    icon: stethoscope
+    folder: content/providers
+    extension: json
+    format: json
+    identifier_field: name
+    slug:
+      template: '{{name}}'
+      editable: [create]
+      hint: 'The end of the web address, for example jane-doe. It can’t be changed later. Leave out MD, DO, NP and so on.'
+    summary: '{{name}} — {{specialty}}'
+    preview_path: providers/{{slug}}/
+    aliases_field: false
+    thumbnail: photo.src
+    duplicate: false
+    sortable_fields: { fields: [name, specialty], default: { field: name } }
+    view_groups:
+      groups:
+        - { name: category, label: Group, field: directory.category }
+    fields:
+      - { name: name, label: Name and credentials, widget: string, hint: 'For example, Jane Doe, MD' }
+      - { name: specialty, label: Title or specialty, widget: string }
+      - { name: languages, label: Languages, widget: string, required: false, default: English }
+      - name: photo
+        label: Profile photo
+        widget: image
+        hint: A tall portrait works best. A new photo is also used in the provider list.
+        fields: [src, { name: alt, label: Photo description, hint: Usually the provider’s name. }]
+      - name: locationIds
+        label: Clinics
+        widget: relation
+        collection: provider-locations
+        value_field: '{{slug}}'
+        display_fields: ['{{name}} {{sublabel}}']
+        search_fields: [name, sublabel]
+        multiple: true
+        required: false
+      - name: directory
+        label: Provider list
+        widget: object
+        collapsed: true
+        fields:
+          - name: category
+            label: Group
+            widget: select
+            default: medical-oncology
+            options:
+              - { label: Medical Oncology, value: medical-oncology }
+              - { label: Radiation Oncology, value: radiation-oncology }
+              - { label: Advanced Practitioners, value: advanced-practitioners }
+              - { label: Supportive Care, value: supportive-care }
+      - &sections
+        name: sections
+        label: Profile sections
+        label_singular: section
+        widget: list
+        collapsed: true
+        summary: '{{title}}'
+        allow_add: false
+        allow_remove: false
+        allow_duplicate: false
+        allow_reorder: false
+        # A new provider starts with these. The website leaves out sections nobody has filled in.
+        default:
+          - { id: about, title: About, html: '<p class="provider-bio"></p>' }
+          - { id: education, title: Education & Training, html: '<div class="provider-credentials"> <div class="credential"> <div class="credential-icon"> <span class="material-symbols-rounded">school</span> </div> <div class="credential-content"> <h3 class="credential-label"></h3> <p></p> </div> </div> </div>' }
+          - { id: certifications, title: Board Certifications, html: '<ul class="provider-list"> <li></li> </ul>' }
+        fields:
+          - { name: id, widget: hidden }
+          - { name: title, label: Heading, widget: string }
+          - { name: html, label: Text, widget: page-text, add: true }
+
+  - name: locations
+    label: Clinics
+    label_singular: Clinic
+    icon: location_on
+    description: Clinic pages. The address cards on provider profiles are under “Profile clinic cards”, so change both when a clinic moves.
+    folder: content/locations
+    extension: json
+    format: json
+    create: false
+    delete: false
+    summary: '{{title}}'
+    preview_path: locations/{{slug}}/
+    aliases_field: false
+    thumbnail: image.src
+    fields:
+      - { name: title, label: Clinic name, widget: string }
+      - { name: subtitle, label: Line under the name, widget: string, required: false }
+      - { name: tag, label: Services label, widget: string, required: false }
+      - name: image
+        label: Clinic photo
+        widget: image
+        fields: [src, { name: alt, label: Photo description }]
+      - { name: metaHtml, label: Address and phone at the top of the page, widget: page-text }
+      - name: directory
+        label: Card in the clinic list
+        widget: object
+        collapsed: true
+        fields:
+          - { name: addressHtml, label: Address, widget: page-text }
+          - { name: phone, label: Phone, widget: string, required: false }
+          - { name: hoursHtml, label: Hours, widget: page-text, required: false }
+          - { name: badge, label: Badge, widget: string, required: false }
+      - name: departments
+        label: Departments
+        label_singular: department
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{name}}'
+        hint: Phone numbers and hours for clinics with more than one department.
+        fields:
+          - { name: name, label: Department, widget: string }
+          - { name: location, label: Building or suite, widget: string, required: false }
+          - { name: street, label: Street, widget: string }
+          - { name: city, label: 'City, state and ZIP', widget: string }
+          - { name: phone, label: Phone, widget: string, required: false }
+          - { name: fax, label: Fax, widget: string, required: false }
+          - name: hours
+            label: Hours
+            widget: object
+            hint: Leave a day empty to show it as closed.
+            fields:
+              - { name: monday, label: Monday, widget: string, required: false }
+              - { name: tuesday, label: Tuesday, widget: string, required: false }
+              - { name: wednesday, label: Wednesday, widget: string, required: false }
+              - { name: thursday, label: Thursday, widget: string, required: false }
+              - { name: friday, label: Friday, widget: string, required: false }
+      - { name: sidebarHtml, label: Side column, widget: page-text }
+      - &buttons
+        name: actions
+        label: Buttons
+        widget: list
+        required: false
+        collapsed: true
+        allow_add: false
+        allow_remove: false
+        allow_duplicate: false
+        allow_reorder: false
+        summary: '{{attrs.href}}'
+        fields:
+          - { name: html, label: Button text, widget: page-text }
+          - name: attrs
+            label: Goes to
+            widget: object
+            fields:
+              - { name: href, label: Link, widget: string, hint: 'A web address, or a phone number written like tel:8012629494' }
+      - <<: *sections
+        label: Page sections
+        default: []
+
+  - name: provider-locations
+    label: Profile clinic cards
+    label_singular: Clinic card
+    icon: contact_phone
+    description: The address card shown on each provider’s profile.
+    folder: content/provider-locations
+    extension: json
+    format: json
+    create: false
+    delete: false
+    identifier_field: name
+    summary: '{{name}} {{sublabel}}'
+    aliases_field: false
+    thumbnail: false
+    fields:
+      - { name: name, label: Clinic name, widget: string }
+      - { name: sublabel, label: Line under the name, widget: string, required: false }
+      - { name: addressHtml, label: Address, widget: page-text }
+      - *buttons
+
+  - name: specialties
+    label: Cancer types
+    label_singular: Cancer type
+    icon: biotech
+    folder: content/specialties
+    extension: json
+    format: json
+    create: false
+    delete: false
+    summary: '{{title}}'
+    preview_path: specialties/{{slug}}/
+    aliases_field: false
+    thumbnail: image
+    fields:
+      - { name: title, label: Name, widget: string }
+      - { name: description, label: Introduction, widget: text }
+      - { name: image, label: Photo, widget: image }
+      - name: directory
+        label: Card in the list of cancer types
+        widget: object
+        collapsed: true
+        fields:
+          - { name: description, label: Short description, widget: text }
+      - *buttons
+      - <<: *sections
+        label: Page sections
+        default: []
+
+  - name: leaders
+    label: Leaders
+    label_singular: Leader
+    icon: groups
+    description: Each leader’s page. Choose who is listed, and in which group, under “Leadership & videos”.
+    folder: content/leaders
+    extension: json
+    format: json
+    create: false
+    delete: false
+    identifier_field: name
+    summary: '{{name}} — {{role}}'
+    preview_path: leadership/{{slug}}/
+    aliases_field: false
+    thumbnail: [directoryPhoto.src, photo.src]
+    fields:
+      - { name: name, label: Name and credentials, widget: string }
+      - { name: role, label: Role, widget: string }
+      - name: photo
+        label: Profile photo
+        widget: image
+        fields: [src, { name: alt, label: Photo description }]
+      - name: directoryPhoto
+        label: Photo on the Leadership page
+        widget: image
+        fields: [src, { name: alt, label: Photo description }]
+      - <<: *sections
+        default: []
+
+  - divider: true
+
+  - name: clinical-trials
+    label: Clinical trials
+    label_singular: Clinical trial
+    icon: science
+    description: Shown on the Late-Phase Trials page. Delete a trial to remove it from the website.
+    folder: content/clinical-trials
+    extension: json
+    format: json
+    slug:
+      template: '{{nctId}}'
+      editable: false
+    summary: '{{title}} ({{nctId}})'
+    preview_path: late-phase-trials/
+    aliases_field: false
+    thumbnail: false
+    view_groups:
+      groups:
+        - { name: type, label: Cancer type, field: cancerType }
+    fields:
+      - { name: title, label: Study title, widget: string }
+      - { name: nctId, label: NCT ID, widget: string, unique: true, pattern: ['^NCT\d{8}$', 'NCT followed by 8 numbers, for example NCT07085767'] }
+      - { name: cancerType, label: Cancer type, widget: string, hint: Trials with the same cancer type are grouped together. }
+      - { name: description, label: Description, widget: text }
+      - { name: statusLabel, label: Enrollment label, widget: string, default: Open }
+      - { name: studyUrl, label: Study link, widget: string, type: url, required: false, hint: Leave it out to use the ClinicalTrials.gov page for the NCT ID. }
+      - { name: contactName, label: Contact name, widget: string, required: false }
+      - { name: phone, label: Contact phone, widget: string, required: false }
+      - { name: email, label: Contact email, widget: string, type: email, required: false }
+      - { name: pdfUrl, label: Study PDF, widget: file, required: false, accept: .pdf, media_folder: /public/documents/uploads, public_folder: /documents/uploads }
+      - { name: pdfLabel, label: PDF link text, widget: string, required: false }
+      - { name: sortOrder, label: Order within its cancer type, widget: number, value_type: int, min: 0, required: false, default: 0 }
+
+  - name: resources
+    label: Resource pages
+    label_singular: Resource page
+    icon: volunteer_activism
+    folder: content/resources
+    extension: json
+    format: json
+    create: false
+    delete: false
+    summary: '{{title}}'
+    preview_path: '{{slug}}/'
+    aliases_field: false
+    thumbnail: false
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: eyebrow, label: Small text above the title, widget: string, required: false }
+      - { name: intro, label: Introduction, widget: text }
+      - { name: html, label: Page text, widget: page-text, add: true }
+      - name: relatedLinks
+        label: Related links
+        label_singular: link
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{label}}'
+        fields:
+          - { name: label, label: Text, widget: string }
+          - { name: href, label: Link, widget: string }
+      - { name: seoTitle, label: Title in Google, widget: string }
+      - { name: description, label: Description in Google, widget: text }
+
+  - name: policies
+    label: Policies
+    label_singular: Policy
+    icon: policy
+    folder: content/policies
+    extension: json
+    format: json
+    create: false
+    delete: false
+    identifier_field: heading
+    summary: '{{heading}}'
+    preview_path: '{{slug}}/'
+    aliases_field: false
+    thumbnail: false
+    fields:
+      - { name: heading, label: Title, widget: string }
+      - { name: html, label: Policy text, widget: page-text, add: true }
+
+singletons:
+  - name: settings
+    label: Leadership & videos
+    icon: settings
+    file: content/settings.json
+    fields:
+      - { name: mainPhoneDisplay, label: Main phone number, widget: string, pattern: ['^\d{3}\.\d{3}\.\d{4}$', 'Write it like 801.262.9494'] }
+      - name: leadershipGroups
+        label: Leadership page
+        label_singular: group
+        widget: list
+        collapsed: true
+        summary: '{{title}}'
+        allow_add: false
+        allow_remove: false
+        allow_duplicate: false
+        fields:
+          - { name: title, label: Group name, widget: string }
+          - name: cards
+            label: People
+            label_singular: person
+            widget: list
+            collapsed: true
+            summary: '{{name}} {{profile.slug}}'
+            fields:
+              - name: profile
+                label: Their page
+                widget: object
+                required: false
+                types:
+                  - name: provider
+                    label: Provider
+                    fields: [{ name: slug, label: Provider, widget: relation, collection: providers, value_field: '{{slug}}', display_fields: [name] }]
+                  - name: leader
+                    label: Leader
+                    fields: [{ name: slug, label: Leader, widget: relation, collection: leaders, value_field: '{{slug}}', display_fields: [name] }]
+              - { name: name, label: Name, widget: string, required: false, hint: Only for someone without a page. }
+              - { name: role, label: Role, widget: string, required: false, hint: Leave it out to use the role on their page. }
+              - name: photo
+                label: Photo
+                widget: image
+                required: false
+                fields: [src, { name: alt, label: Photo description }]
+      - name: mediaHighlights
+        label: Videos and media
+        label_singular: video
+        widget: list
+        collapsed: true
+        summary: '{{title}}'
+        thumbnail: photo.src
+        fields:
+          - { name: title, label: Title, widget: string }
+          - { name: label, label: Short title, widget: string, hint: Used in the homepage list. }
+          - { name: source, label: Source, widget: string, hint: 'For example, KSL' }
+          - { name: badge, label: Badge, widget: string, hint: 'For example, Patient Story' }
+          - { name: href, label: Video link, widget: string, type: url }
+          - { name: instagram, label: Instagram link, widget: string, type: url, required: false }
+          - name: photo
+            label: Thumbnail
+            widget: image
+            fields: [src, { name: alt, label: Photo description }]

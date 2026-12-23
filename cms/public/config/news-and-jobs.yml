@@ -1,0 +1,158 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# The things that change most often: jobs, events, podcast episodes and news.
+collections:
+  - name: jobs
+    label: Job openings
+    label_singular: Job opening
+    icon: work
+    description: Shown on the Careers page. To take a job down for a while, turn on “Position filled”. To remove it for good, delete it.
+    folder: content/jobs
+    extension: json
+    format: json
+    slug:
+      template: '{{title}}-{{location}}'
+      editable: false
+    summary: '{{title}} — {{location}}'
+    reorder: true
+    preview_path: careers/
+    aliases_field: false
+    view_filters:
+      filters:
+        - { name: closed, label: Position filled, field: closed, pattern: true }
+    fields:
+      - { name: title, label: Job title, widget: string }
+      - { name: location, label: Location, widget: string, hint: 'For example, Pleasant Grove' }
+      - { name: schedule, label: Hours, widget: string, default: Full time · 32–40 hours, hint: 'For example, Full time · 32–40 hours' }
+      - name: status
+        label: Pay type
+        widget: select
+        default: Non-exempt
+        options: [Non-exempt, Exempt]
+      - { name: summary, label: Summary, widget: text }
+      - name: responsibilities
+        label: Responsibilities
+        label_singular: responsibility
+        widget: list
+        required: false
+        default: []
+        field: { name: item, label: Responsibility, widget: text }
+      - name: qualifications
+        label: Qualifications
+        label_singular: qualification
+        widget: list
+        required: false
+        default: []
+        field: { name: item, label: Qualification, widget: text }
+      - { name: closed, label: Position filled, widget: boolean, required: false, hint: 'Hides the job from the website but keeps it here, so you can reopen it later.' }
+
+  - name: events
+    label: Events
+    label_singular: Event
+    icon: event
+    description: Shown on the Events page and the homepage. Events move to Past by themselves the day after they happen.
+    folder: content/events
+    extension: json
+    format: json
+    slug:
+      template: '{{date}}-{{title}}'
+      editable: false
+    summary: "{{title}} — {{date | date('MMM D, YYYY')}}"
+    preview_path: events/
+    aliases_field: false
+    thumbnail: image.src
+    sortable_fields:
+      fields: [date, title]
+      default: { field: date, direction: descending }
+    fields:
+      - { name: title, label: Event name, widget: string }
+      - { name: date, label: Date, widget: datetime, type: date, format: YYYY-MM-DD }
+      - { name: timeText, label: Time, widget: string, required: false, hint: 'For example, 10:00 AM–1:30 PM' }
+      - { name: location, label: Location, widget: string, required: false, hint: 'For example, Sugar House Park, Salt Lake City' }
+      - name: category
+        label: Category
+        widget: select
+        default: community
+        hint: Visitors can filter the Events page by category.
+        options:
+          - { label: Patient Resources, value: support }
+          - { label: Community, value: community }
+          - { label: Fundraiser, value: fundraiser }
+      - { name: categoryLabel, label: Category label, widget: string, required: false, hint: 'Shown on the card instead of the category name, for example Run / Walk.' }
+      - { name: description, label: Short description, widget: text, required: false }
+      - { name: link, label: Event website or registration link, widget: string, type: url, required: false }
+      - { name: linkLabel, label: Button text, widget: string, required: false, hint: 'Leave empty to use “Event Details”.' }
+      - name: image
+        label: Event photo
+        widget: image
+        required: false
+        fields: [src, { name: alt, label: Photo description, hint: 'Describe the photo for people who use a screen reader.' }]
+      - { name: featured, label: Feature this event, widget: boolean, required: false, hint: Shows it at the top of the Events page until it has passed. }
+      - name: photos
+        label: Photos from the event
+        widget: list
+        label_singular: photo
+        required: false
+        collapsed: true
+        summary: '{{alt}}'
+        thumbnail: src
+        hint: Add these afterwards. They appear on the event’s card under Past events.
+        fields:
+          - { name: src, label: Photo, widget: image }
+          - { name: alt, label: Photo description, widget: string, required: false }
+          - { name: caption, label: Caption, widget: string, required: false }
+      - { name: videoUrl, label: Video link, widget: string, type: url, required: false, hint: YouTube and Vimeo links play on the page. }
+
+  - name: podcast-episodes
+    label: Podcast episodes
+    label_singular: Podcast episode
+    icon: podcasts
+    description: The four newest episodes are shown on the homepage.
+    folder: content/podcast-episodes
+    extension: json
+    format: json
+    slug:
+      template: 'episode-{{episodeNumber}}'
+      editable: false
+    summary: 'Episode {{episodeNumber}}: {{title}}'
+    preview_path: ''
+    aliases_field: false
+    thumbnail: false
+    sortable_fields:
+      fields: [publishedDate, episodeNumber, title]
+      default: { field: publishedDate, direction: descending }
+    fields:
+      - { name: title, label: Episode title, widget: string }
+      - { name: guest, label: Guest, widget: string, required: false, hint: 'For example, Dr. Graydon Harker' }
+      - { name: episodeNumber, label: Episode number, widget: number, value_type: int, min: 1 }
+      - { name: publishedDate, label: Release date, widget: datetime, type: date, format: YYYY-MM-DD }
+      - { name: youtubeUrl, label: YouTube link, widget: string, required: false, pattern: ['^(https://([a-z]+\.)?(youtube\.com|youtu\.be)/.+)?$', 'Use a link that starts with https://www.youtube.com/'] }
+      - { name: spotifyUrl, label: Spotify link, widget: string, required: false, pattern: ['^(https://([a-z]+\.)?spotify\.com/.+)?$', 'Use a link that starts with https://open.spotify.com/'] }
+      - { name: appleUrl, label: Apple Podcasts link, widget: string, required: false, pattern: ['^(https://podcasts\.apple\.com/.+)?$', 'Use a link that starts with https://podcasts.apple.com/'] }
+
+  - name: news
+    label: News articles
+    label_singular: News article
+    icon: newspaper
+    description: Shown on the News page. A new article is added at the end. Use “Reorder” to move it up; the first one gets the large card.
+    folder: content/news
+    extension: json
+    format: json
+    slug:
+      template: '{{title}}'
+      editable: false
+    summary: '{{title}}'
+    reorder: true
+    preview_path: '{{slug}}/'
+    aliases_field: false
+    thumbnail: featuredImage
+    fields:
+      - { name: title, label: Headline, widget: string }
+      - { name: publishedDate, label: Date, widget: datetime, type: date, format: YYYY-MM-DD }
+      - { name: dateLabel, label: Date as shown, widget: string, required: false, hint: Leave this out to show the date above. }
+      - { name: excerpt, label: Short summary, widget: text }
+      - { name: featuredImage, label: Main photo, widget: image }
+      - { name: featuredAlt, label: Photo description, widget: string, hint: Describe the photo for people who use a screen reader. }
+      - { name: html, label: Article, widget: page-text, add: true }
+      - { name: seoTitle, label: Title in Google, widget: string, required: false }
+
+  - divider: true

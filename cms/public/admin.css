@@ -1,0 +1,12 @@
+.pt { display: grid; gap: 14px; }
+.pt-label { display: block; margin-bottom: 4px; font-size: 12px; opacity: .75; }
+.pt-box { min-height: 1.5em; padding: 8px 10px; border: 1px solid color-mix(in srgb, currentColor 35%, transparent); border-radius: 4px; line-height: 1.5; overflow-wrap: anywhere; }
+.pt-box:focus { outline: 2px solid #0d6b9e; outline-offset: 1px; }
+.pt-box a { text-decoration: underline; }
+.pt-actions { display: flex; gap: 14px; margin-top: 4px; }
+.pt button { padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; opacity: .8; }
+.pt button:hover, .pt button:focus-visible { opacity: 1; }
+.pt-add { justify-self: start; }
+.pt-links summary { cursor: pointer; }
+.pt-links label { display: block; margin-top: 10px; }
+.pt-links input { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid color-mix(in srgb, currentColor 35%, transparent); border-radius: 4px; background: transparent; color: inherit; font: inherit; }

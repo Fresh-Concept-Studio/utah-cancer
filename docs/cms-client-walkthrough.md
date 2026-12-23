@@ -1,5 +1,7 @@
 # Client CMS walkthrough
 
+> Outdated: this describes Sanity. See the [editor's guide](editor-guide.md).
+
 Start at [Website pages](https://utah-cancer-specialists.sanity.studio/structure/pages). The same editor is available inside the Sanity dashboard. Refresh once after the Studio update.
 
 ## A short Loom outline

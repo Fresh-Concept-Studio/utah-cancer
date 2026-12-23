@@ -1,10 +1,14 @@
 name: Publish Astro to GitHub Pages
 
-# Deliberate manual release. No deployment is triggered by a push.
-# The site editor dispatches this workflow with content_only=true after it commits
-# changes under content/. The type check is skipped only when nothing outside
-# content/ changed since the commit that is live now.
+# Code is released by running this workflow by hand. Saving in the site editor (Sveltia CMS)
+# commits content or uploads to main, which publishes the site when the repository variable
+# CMS_AUTO_PUBLISH is "true". Without that variable, a push never publishes anything.
+# The type check is skipped only when nothing but content and uploads changed since the
+# commit that is live now.
 on:
+  push:
+    branches: [main]
+    paths: ['content/**', 'public/images/uploads/**', 'public/documents/uploads/**']
   workflow_dispatch:
     inputs:
       content_only:
@@ -19,7 +23,8 @@ permissions:
   deployments: read
 
 concurrency:
-  group: pages
+  # A push that won't publish must not take the place of a release that is waiting.
+  group: ${{ (github.event_name != 'push' || vars.CMS_AUTO_PUBLISH == 'true') && 'pages' || github.run_id }}
   cancel-in-progress: false
 
 env:
@@ -33,7 +38,7 @@ env:
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'push' || vars.CMS_AUTO_PUBLISH == 'true')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -43,15 +48,15 @@ jobs:
         id: checks
         env:
           GH_TOKEN: ${{ github.token }}
-          CONTENT_ONLY: ${{ inputs.content_only }}
+          CONTENT_ONLY: ${{ inputs.content_only || github.event_name == 'push' }}
         run: |
           build_cmd='npm run check && npm run build'
           if [ "$CONTENT_ONLY" = "true" ]; then
             live=$(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=1" --jq '.[0].sha // empty' || true)
             if [ -n "$live" ] && git cat-file -e "$live^{commit}" 2>/dev/null \
-              && [ -z "$(git diff --name-only "$live" HEAD -- . ':!content/')" ]; then
+              && [ -z "$(git diff --name-only "$live" HEAD -- . ':!content/' ':!public/images/uploads/' ':!public/documents/uploads/')" ]; then
               build_cmd='npm run build'
-              echo "Only content/ changed since the live commit $live; skipping the type check."
+              echo "Only content and uploads changed since the live commit $live; skipping the type check."
             else
               echo "Code changed since the live deploy, or the live commit is unknown; running the full check."
             fi
@@ -84,7 +89,7 @@ jobs:
         uses: actions/deploy-pages@v5
 
   tests:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'push' || vars.CMS_AUTO_PUBLISH == 'true')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

@@ -1,5 +1,7 @@
 # SiteAdjust editing and publishing
 
+> Replaced by [Sveltia CMS](cms.md). Kept until the old editor is removed.
+
 This repository includes `.github/workflows/siteadjust-publish.yml` for explicit
 client-approved releases. The existing manual `pages.yml` workflow remains
 available. Neither workflow deploys on an ordinary Git push.

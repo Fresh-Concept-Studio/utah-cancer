@@ -2,57 +2,6 @@
   "order": 12,
   "description": "",
   "directoryPhoto": null,
-  "editorContent": [
-    {
-      "key": "text-9f076f54d0",
-      "label": "Heading",
-      "section": "Our Locations",
-      "value": "Our Locations"
-    },
-    {
-      "key": "text-6b8ff54ff2",
-      "label": "Text",
-      "section": "Loc grid section",
-      "value": "No clinics match your search. Try a different keyword or county."
-    },
-    {
-      "key": "text-9264b0fa3e",
-      "label": "Text",
-      "section": "Loc grid section",
-      "value": "View details "
-    },
-    {
-      "key": "text-2104dd5591",
-      "label": "Text",
-      "section": "Loc map band",
-      "value": "Add a Google Maps API key to "
-    },
-    {
-      "key": "text-4814aef610",
-      "label": "Text",
-      "section": "Loc map band",
-      "value": "window.UCS_GOOGLE_MAPS_KEY"
-    },
-    {
-      "key": "text-64d2f058b2",
-      "label": "Text",
-      "section": "Loc map band",
-      "value": " in "
-    },
-    {
-      "key": "text-a0b16ec9af",
-      "label": "Text",
-      "section": "Loc map band",
-      "value": "locations/index.html"
-    },
-    {
-      "key": "text-7e3f7ac771",
-      "label": "Text",
-      "section": "Loc map band",
-      "value": " to display the interactive map."
-    }
-  ],
-  "editorImages": [],
   "events": null,
   "featuredPhoto": null,
   "heroPhoto": null,
@@ -89,5 +38,21 @@
       "/provider.css"
     ]
   },
-  "title": "Our Locations - Utah Cancer Specialists"
+  "title": "Our Locations - Utah Cancer Specialists",
+  "sections": {
+    "our-locations": {
+      "text-9f076f54d0": "Our Locations"
+    },
+    "loc-grid-section": {
+      "text-6b8ff54ff2": "No clinics match your search. Try a different keyword or county.",
+      "text-9264b0fa3e": "View details "
+    },
+    "loc-map-band": {
+      "text-2104dd5591": "Add a Google Maps API key to ",
+      "text-4814aef610": "window.UCS_GOOGLE_MAPS_KEY",
+      "text-64d2f058b2": " in ",
+      "text-a0b16ec9af": "locations/index.html",
+      "text-7e3f7ac771": " to display the interactive map."
+    }
+  }
 }

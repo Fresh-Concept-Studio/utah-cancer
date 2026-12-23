@@ -25,9 +25,9 @@ Astro 7 manages local servers in the background. Use `npx astro dev stop` and `n
 
 ## Where to edit
 
-For browser-based edits with an approval step before live publication, see the
-[SiteAdjust editing guide](docs/siteadjust.md). Its dedicated workflow rebuilds
-and publishes the exact approved source revision to GitHub Pages.
+People edit content in the browser at https://edit.utahcancer.com, which runs Sveltia CMS from
+`cms/`. See the [editor's guide](docs/editor-guide.md) and the
+[developer guide](docs/cms.md), which covers setup and handoff.
 
 Content is stored in `content/` (see [content guide](docs/content.md)); Sanity is a read-only fallback.
 

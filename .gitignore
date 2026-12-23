@@ -12,3 +12,7 @@ dist/
 studio/dist/
 studio/node_modules/
 public/siteadjust-deployment.json
+cms/dist/
+cms/node_modules/
+cms/.wrangler/
+cms/.dev.vars

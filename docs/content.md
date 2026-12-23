@@ -1,7 +1,7 @@
 # Site content
 
 Since the Phase 0 migration (November 2026), the website's content lives in this
-repository under `content/` as JSON files. The site editor (SiteAdjust v2,
+repository under `content/` as JSON files. The [site editor](cms.md) (Sveltia CMS,
 `edit.utahcancer.com`) commits to these files, and a coding agent can edit them
 directly. Every change is a Git commit, so history and rollback come from Git.
 
@@ -25,7 +25,7 @@ build is switched back to Sanity (see below).
 | `content/news/` | article | News pages |
 | `content/resources/` | resource page | |
 | `content/policies/` | policy page | |
-| `content/pages/` | site page | Page text (`editorContent`, by key), page images (`editorImages`), title, description, page settings |
+| `content/pages/` | site page | Page text and images (`sections`, by section and key), title, description, page settings |
 | `content/shared-content/` | shared HTML block | |
 | `content/provider-locations/` | provider clinic card | |
 | `content/settings.json` | — | Main phone, leadership groups, media highlights |
@@ -35,14 +35,15 @@ stays the same when a record's title changes. `order` sets list order; records w
 it come after ordered records, by file name. The loader removes `order` before
 templates see the record.
 
-Uploaded images still point at the Sanity CDN (`cdn.sanity.io`), with crop and focal
+New uploads from the site editor go to `public/images/uploads/`. Older ones still point at the Sanity CDN (`cdn.sanity.io`), with crop and focal
 point already applied in the URL. Those URLs keep working because the Sanity project is
-kept. New uploads from the site editor will be stored elsewhere.
+kept.
 
 ## Editing
 
 - Change only the fields you mean to change and keep the JSON formatting (2-space indent, trailing newline).
-- Page text is addressed by its key in `editorContent` (for example `text-cb5b69a9d7`); the same keys appear in `src/views/*.astro` as `edit.text("key", "default")`.
+- Page text is addressed by its key in `sections` (for example `text-cb5b69a9d7`); the same keys appear in `src/views/*.astro` as `edit.text("key", "default")`. Sections only group fields for the editor; the loader (`unfoldPageSections`) turns them into the `editorContent` and `editorImages` lists that templates read.
+- Field labels are in `cms/public/config/`, not in the content files.
 - To add a job or event, copy an existing file, give it a new file name and `order`.
 - A job with `"closed": true` stays in `content/jobs/` but is not listed or counted on the Careers page.
 - Run `npm run verify` before releasing.
@@ -73,14 +74,15 @@ attributes).
 
 ## Publishing
 
-Publishing still uses the manual Pages workflow (`.github/workflows/pages.yml`).
-The site editor dispatches it with `content_only=true` after committing content.
-If nothing outside `content/` changed since the commit that is live, the workflow
+The Pages workflow (`.github/workflows/pages.yml`) publishes the site. Code is released by
+running it by hand. A commit on `main` that changes content or uploads, such as a save in the
+site editor, runs it automatically when the repository variable `CMS_AUTO_PUBLISH` is `true`.
+If nothing but content and uploads changed since the commit that is live, the workflow
 skips the type check. Regression tests run in a separate job that never delays the
 release.
 
 Each build writes `siteadjust-deployment.json` (the commit SHA and run id) to the
-site root. The editor reads it to confirm that a saved change is live.
+site root, to confirm which change is live.
 
 GitHub Pages sends `cache-control: max-age=600`, which would let browsers show a page
 up to 10 minutes old after a release. A Cloudflare Response Header Transform Rule

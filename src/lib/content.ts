@@ -2,6 +2,7 @@ import localClinicalTrials from '../data/clinical-trials.json'
 import localPodcastEpisodes from '../data/podcast-episodes.json'
 import type {ClinicalTrial} from './clinical-trials'
 import {fetchSanityRecords, readRepoRecords, type ContentRecords} from './content-sources'
+import {isUploadedImage} from './images'
 import localProviders from '../data/providers.json'
 import localLocations from '../data/locations.json'
 import localSpecialties from '../data/specialties.json'
@@ -54,7 +55,7 @@ export function assembleContent(records: ContentRecords) {
     clinicalTrials: withDefaults('clinicalTrial'),
     podcastEpisodes: withDefaults('podcastEpisode'),
     // An uploaded profile photo also becomes the card image, unless the card already has its own uploaded image (e.g. original photo on the card, cutout on the profile).
-    providers: withDefaults('provider').map((p) => ({...p, directory: {...p.directory, ...(p.photo?.src?.startsWith('https://cdn.sanity.io/') && !p.directory?.photo?.startsWith('https://cdn.sanity.io/') ? {photo: p.photo.src, alt: p.photo.alt} : {})}})), locations: withDefaults('location'), specialties: withDefaults('specialty').map(({heroPhoto, ...s}) => ({...s, image: heroPhoto?.src || s.image})), leaders: withDefaults('leader'),
+    providers: withDefaults('provider').map((p) => ({...p, directory: {...p.directory, ...(isUploadedImage(p.photo?.src) && !isUploadedImage(p.directory?.photo) ? {photo: p.photo.src, alt: p.photo.alt} : {})}})), locations: withDefaults('location'), specialties: withDefaults('specialty').map(({heroPhoto, ...s}) => ({...s, image: heroPhoto?.src || s.image})), leaders: withDefaults('leader'),
     policies: withDefaults('policy'), newsPosts, resourcePages: withDefaults('resourcePage'), pages,
     defaults: localDefaults, sharedContent: keyed('sharedContent', 'key', 'html'),
     providerLocations: keyed('providerLocation', 'key'), leadershipGroups: settings?.leadershipGroups?.map((group: any) => ({...group, cards: (group.cards || []).map(({profile, ...card}: any) => ({...card, ...(profile ? {provider: profile.slug && profile.type === 'provider' ? profile.slug : undefined, leader: profile.slug && profile.type === 'leader' ? profile.slug : undefined} : {})}))})) || localLeadershipGroups,

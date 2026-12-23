@@ -1,0 +1,19 @@
+{
+  "name": "utah-cancer-cms",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website editor for utahcancer.com: Sveltia CMS and its sign-in service on one Cloudflare Worker",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "npm run build && wrangler dev --port 8787",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@sveltia/cms": "5.20.0",
+    "@sveltia/cms-additions": "1.5.0"
+  },
+  "devDependencies": {
+    "wrangler": "4.176.2"
+  }
+}

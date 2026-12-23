@@ -1,4 +1,14 @@
-/** Keep uploaded Sanity images on the CDN; only repository images have named variants. */
+import {existsSync} from 'node:fs';
+import {join} from 'node:path';
+
+/** Images added in the site editor: new uploads in the repository, and older ones on the Sanity CDN. */
+export function isUploadedImage(src?: string): boolean {
+  return Boolean(src && (src.startsWith('/images/uploads/') || src.startsWith('https://cdn.sanity.io/')));
+}
+
+const inPublic = (src: string) => existsSync(join(process.cwd(), 'public', src.split('?')[0]));
+
+/** Keep uploaded Sanity images on the CDN; only original repository images have named variants. */
 export function imageVariant(src: string, width: number, height?: number): string {
   if (!src) return '';
   if (/^https:\/\/cdn\.sanity\.io\/images\//.test(src)) {
@@ -8,8 +18,11 @@ export function imageVariant(src: string, width: number, height?: number): strin
     image.searchParams.set('auto', 'format');
     return image.toString();
   }
-  if (/^https?:\/\//.test(src)) return src;
-  return src.replace(/\.(?:jpe?g|png|webp)(?=\?|$)/i, `-${width}.webp`);
+  // Editor uploads are resized once, when they are uploaded; they have no named variants.
+  if (/^https?:\/\//.test(src) || isUploadedImage(src)) return src;
+  const variant = src.replace(/\.(?:jpe?g|png|webp)(?=\?|$)/i, `-${width}.webp`);
+  // Someone can choose an original photo that was never resized for this spot; use it as it is.
+  return !inPublic(variant) && inPublic(src) ? src : variant;
 }
 
 /** Carry Studio crop and focal-point choices into every rendered image size. */

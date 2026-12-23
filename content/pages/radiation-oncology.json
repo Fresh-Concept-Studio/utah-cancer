@@ -2,268 +2,6 @@
   "order": 24,
   "description": "",
   "directoryPhoto": null,
-  "editorContent": [
-    {
-      "key": "text-71165c2e52",
-      "label": "Text",
-      "section": "Radiation Oncology",
-      "value": "Advanced Technology"
-    },
-    {
-      "key": "text-042a35360e",
-      "label": "Heading",
-      "section": "Radiation Oncology",
-      "value": "Radiation Oncology"
-    },
-    {
-      "key": "text-c23b72dbf4",
-      "label": "Paragraph",
-      "section": "Radiation Oncology",
-      "value": "Precise, image-guided radiation therapy using the latest technology — delivered by board-certified radiation oncologists at locations throughout Utah."
-    },
-    {
-      "key": "link-6464e105f6",
-      "kind": "link",
-      "label": "Link destination: calendar_today Request Appointment",
-      "section": "Radiation Oncology",
-      "value": "tel:8012629494"
-    },
-    {
-      "key": "text-b37cd7fed3",
-      "label": "Link label",
-      "section": "Radiation Oncology",
-      "value": " Request Appointment"
-    },
-    {
-      "key": "link-fc55c827ec",
-      "kind": "link",
-      "label": "Link destination: group Our Radiation Oncologists",
-      "section": "Radiation Oncology",
-      "value": "/providers/index.html"
-    },
-    {
-      "key": "text-3fa7717147",
-      "label": "Link label",
-      "section": "Radiation Oncology",
-      "value": " Our Radiation Oncologists"
-    },
-    {
-      "key": "text-fcde961543",
-      "label": "Text",
-      "section": "Pinpoint accuracy. Maximum precision.",
-      "value": "TrueBeam™ Linear Accelerator"
-    },
-    {
-      "key": "text-d802926348",
-      "label": "Heading",
-      "section": "Pinpoint accuracy. Maximum precision.",
-      "value": "Pinpoint accuracy. Maximum precision."
-    },
-    {
-      "key": "text-040354e852",
-      "label": "Paragraph",
-      "section": "Pinpoint accuracy. Maximum precision.",
-      "value": "The TrueBeam system enables a radically different approach to cancer treatment with image-guided radiotherapy. Developed from the ground up to deliver powerful cancer treatments with pinpoint accuracy, the system features a 120-leaf multileaf collimator that shapes the radiation beam to match the three-dimensional shape of each tumor."
-    },
-    {
-      "key": "text-fbe53305c6",
-      "label": "Paragraph",
-      "section": "Pinpoint accuracy. Maximum precision.",
-      "value": "Cone-beam CT capability reduces radiation exposure during imaging, while real-time imaging ensures targeting accuracy measured in millimeters. Gated respiration synchronization allows precise treatment of lung cancer and other motion-sensitive tumors."
-    },
-    {
-      "key": "text-f7c54bc5e2",
-      "label": "Text",
-      "section": "Pinpoint accuracy. Maximum precision.",
-      "value": " RapidArc (IMRT)"
-    },
-    {
-      "key": "text-4167562736",
-      "label": "Text",
-      "section": "Pinpoint accuracy. Maximum precision.",
-      "value": " SBRT & SRS"
-    },
-    {
-      "key": "text-bb7d7bae3b",
-      "label": "Text",
-      "section": "Pinpoint accuracy. Maximum precision.",
-      "value": " IGRT"
-    },
-    {
-      "key": "text-4a0d44d00e",
-      "label": "Text",
-      "section": "Pinpoint accuracy. Maximum precision.",
-      "value": " 3D External Beam"
-    },
-    {
-      "key": "text-e0a984158f",
-      "label": "Text",
-      "section": "Pinpoint accuracy. Maximum precision.",
-      "value": " Hypofractionated RT"
-    },
-    {
-      "key": "text-30ce476472",
-      "label": "Text",
-      "section": "Pinpoint accuracy. Maximum precision.",
-      "value": "Omni Legend Digital PET/CT"
-    },
-    {
-      "key": "text-74072dd358",
-      "label": "Heading",
-      "section": "Pinpoint accuracy. Maximum precision.",
-      "value": "See more. Expose less."
-    },
-    {
-      "key": "text-046aed87c8",
-      "label": "Paragraph",
-      "section": "Pinpoint accuracy. Maximum precision.",
-      "value": "The Omni Legend PET/CT scanner uses Precision DL (deep learning) image processing and an AI-based Auto Positioning Camera for ultra-fast scanning at lower radiation doses. Its industry-leading sensitivity per centimeter enables advanced small-lesion detection and low-contrast detectability."
-    },
-    {
-      "key": "text-97ee3d72e0",
-      "label": "Paragraph",
-      "section": "Pinpoint accuracy. Maximum precision.",
-      "value": "Q-Clear image reconstruction with motion-free technology provides precise tumor measurement for confident diagnosis and treatment response monitoring."
-    },
-    {
-      "key": "text-507296094e",
-      "label": "Text",
-      "section": "Pinpoint accuracy. Maximum precision.",
-      "value": " FDG"
-    },
-    {
-      "key": "text-490f0e03e7",
-      "label": "Text",
-      "section": "Pinpoint accuracy. Maximum precision.",
-      "value": " Ga68 PSMA"
-    },
-    {
-      "key": "text-48ec8c94ca",
-      "label": "Text",
-      "section": "Pinpoint accuracy. Maximum precision.",
-      "value": " F18 PSMA"
-    },
-    {
-      "key": "text-79595ce582",
-      "label": "Text",
-      "section": "Pinpoint accuracy. Maximum precision.",
-      "value": " Axumin"
-    },
-    {
-      "key": "text-d6a704a212",
-      "label": "Text",
-      "section": "Pinpoint accuracy. Maximum precision.",
-      "value": " Gallium 68"
-    },
-    {
-      "key": "text-ee9e5a72f3",
-      "label": "Text",
-      "section": "Low-dose radiation therapy for joint pain.",
-      "value": "Care for benign conditions"
-    },
-    {
-      "key": "text-33ae0d1d60",
-      "label": "Heading",
-      "section": "Low-dose radiation therapy for joint pain.",
-      "value": "Low-dose radiation therapy for joint pain."
-    },
-    {
-      "key": "text-80bed40549",
-      "label": "Paragraph",
-      "section": "Low-dose radiation therapy for joint pain.",
-      "value": "For selected patients, low-dose radiation therapy may offer a painless, noninvasive option for persistent pain from certain inflammatory and degenerative conditions."
-    },
-    {
-      "key": "link-31dacfbef4",
-      "kind": "link",
-      "label": "Link destination: Learn about LDRT arrow_forward",
-      "section": "Low-dose radiation therapy for joint pain.",
-      "value": "/low-dose-radiation-therapy-ldrt/"
-    },
-    {
-      "key": "text-87d0fd5049",
-      "label": "Link label",
-      "section": "Low-dose radiation therapy for joint pain.",
-      "value": "Learn about LDRT "
-    },
-    {
-      "key": "text-1eb643d2d3",
-      "label": "Heading",
-      "section": "Radiotheranostics",
-      "value": "Radiotheranostics"
-    },
-    {
-      "key": "text-22032258b1",
-      "label": "Paragraph",
-      "section": "Radiotheranostics",
-      "value": "Our practice also offers targeted radionuclide therapies that deliver radiation directly to cancer cells expressing specific receptors — precision treatment at the molecular level."
-    },
-    {
-      "key": "text-a0a4c71011",
-      "label": "Text",
-      "section": "Radiotheranostics",
-      "value": "Lutathera "
-    },
-    {
-      "key": "text-9470afb91e",
-      "label": "Text",
-      "section": "Radiotheranostics",
-      "value": "(Lu-177 DOTATATE)"
-    },
-    {
-      "key": "text-39e5c8ab96",
-      "label": "Text",
-      "section": "Radiotheranostics",
-      "value": "For neuroendocrine tumors expressing somatostatin receptors"
-    },
-    {
-      "key": "text-3a9a55c0ea",
-      "label": "Text",
-      "section": "Radiotheranostics",
-      "value": "Pluvicto "
-    },
-    {
-      "key": "text-83c0baf0a5",
-      "label": "Text",
-      "section": "Radiotheranostics",
-      "value": "(Lu-177 PSMA)"
-    },
-    {
-      "key": "text-c5dfb01331",
-      "label": "Text",
-      "section": "Radiotheranostics",
-      "value": "For PSMA-positive metastatic prostate cancer"
-    },
-    {
-      "key": "text-7c2406f101",
-      "label": "Text",
-      "section": "Radiotheranostics",
-      "value": "Xofigo "
-    },
-    {
-      "key": "text-67589e094f",
-      "label": "Text",
-      "section": "Radiotheranostics",
-      "value": "(Ra-223)"
-    },
-    {
-      "key": "text-7187c1c319",
-      "label": "Text",
-      "section": "Radiotheranostics",
-      "value": "For prostate cancer that has spread to bone"
-    }
-  ],
-  "editorImages": [
-    {
-      "image": {
-        "alt": "",
-        "src": "/images/specialty-headneck-clinical-hero.jpg"
-      },
-      "key": "image-cedb2a48f4",
-      "label": "Specialty headneck clinical hero",
-      "section": "Radiation Oncology"
-    }
-  ],
   "events": null,
   "featuredPhoto": null,
   "heroPhoto": null,
@@ -298,5 +36,60 @@
       "/provider.css"
     ]
   },
-  "title": "Radiation Oncology - Utah Cancer Specialists"
+  "title": "Radiation Oncology - Utah Cancer Specialists",
+  "sections": {
+    "radiation-oncology": {
+      "text-71165c2e52": "Advanced Technology",
+      "text-042a35360e": "Radiation Oncology",
+      "text-c23b72dbf4": "Precise, image-guided radiation therapy using the latest technology — delivered by board-certified radiation oncologists at locations throughout Utah.",
+      "link-6464e105f6": "tel:8012629494",
+      "text-b37cd7fed3": " Request Appointment",
+      "link-fc55c827ec": "/providers/index.html",
+      "text-3fa7717147": " Our Radiation Oncologists",
+      "image-cedb2a48f4": {
+        "alt": "",
+        "src": "/images/specialty-headneck-clinical-hero.jpg"
+      }
+    },
+    "pinpoint-accuracy-maximum-precision": {
+      "text-fcde961543": "TrueBeam™ Linear Accelerator",
+      "text-d802926348": "Pinpoint accuracy. Maximum precision.",
+      "text-040354e852": "The TrueBeam system enables a radically different approach to cancer treatment with image-guided radiotherapy. Developed from the ground up to deliver powerful cancer treatments with pinpoint accuracy, the system features a 120-leaf multileaf collimator that shapes the radiation beam to match the three-dimensional shape of each tumor.",
+      "text-fbe53305c6": "Cone-beam CT capability reduces radiation exposure during imaging, while real-time imaging ensures targeting accuracy measured in millimeters. Gated respiration synchronization allows precise treatment of lung cancer and other motion-sensitive tumors.",
+      "text-f7c54bc5e2": " RapidArc (IMRT)",
+      "text-4167562736": " SBRT & SRS",
+      "text-bb7d7bae3b": " IGRT",
+      "text-4a0d44d00e": " 3D External Beam",
+      "text-e0a984158f": " Hypofractionated RT",
+      "text-30ce476472": "Omni Legend Digital PET/CT",
+      "text-74072dd358": "See more. Expose less.",
+      "text-046aed87c8": "The Omni Legend PET/CT scanner uses Precision DL (deep learning) image processing and an AI-based Auto Positioning Camera for ultra-fast scanning at lower radiation doses. Its industry-leading sensitivity per centimeter enables advanced small-lesion detection and low-contrast detectability.",
+      "text-97ee3d72e0": "Q-Clear image reconstruction with motion-free technology provides precise tumor measurement for confident diagnosis and treatment response monitoring.",
+      "text-507296094e": " FDG",
+      "text-490f0e03e7": " Ga68 PSMA",
+      "text-48ec8c94ca": " F18 PSMA",
+      "text-79595ce582": " Axumin",
+      "text-d6a704a212": " Gallium 68"
+    },
+    "low-dose-radiation-therapy-for-joint-pain": {
+      "text-ee9e5a72f3": "Care for benign conditions",
+      "text-33ae0d1d60": "Low-dose radiation therapy for joint pain.",
+      "text-80bed40549": "For selected patients, low-dose radiation therapy may offer a painless, noninvasive option for persistent pain from certain inflammatory and degenerative conditions.",
+      "link-31dacfbef4": "/low-dose-radiation-therapy-ldrt/",
+      "text-87d0fd5049": "Learn about LDRT "
+    },
+    "radiotheranostics": {
+      "text-1eb643d2d3": "Radiotheranostics",
+      "text-22032258b1": "Our practice also offers targeted radionuclide therapies that deliver radiation directly to cancer cells expressing specific receptors — precision treatment at the molecular level.",
+      "text-a0a4c71011": "Lutathera ",
+      "text-9470afb91e": "(Lu-177 DOTATATE)",
+      "text-39e5c8ab96": "For neuroendocrine tumors expressing somatostatin receptors",
+      "text-3a9a55c0ea": "Pluvicto ",
+      "text-83c0baf0a5": "(Lu-177 PSMA)",
+      "text-c5dfb01331": "For PSMA-positive metastatic prostate cancer",
+      "text-7c2406f101": "Xofigo ",
+      "text-67589e094f": "(Ra-223)",
+      "text-7187c1c319": "For prostate cancer that has spread to bone"
+    }
+  }
 }
